@@ -1,0 +1,49 @@
+{
+  "Metadata": {
+    "siteName": "ARÁ",
+    "descriptor": "Exclusive Boutique Hotel",
+    "defaultTitle": "ARÁ · Hotel boutique na falésia",
+    "defaultDescription": "Pavilhões de cal e arco no alto da falésia, entre o mar e a restinga. Um hotel pequeno, feito para o tempo passar devagar."
+  },
+  "A11y": {
+    "skipToContent": "Pular para o conteúdo",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "mainNav": "Menu principal",
+    "footerNav": "Menu do rodapé",
+    "home": "ARÁ, página inicial",
+    "opensInNewTab": "(abre em nova aba)"
+  },
+  "Nav": {
+    "suites": "Suítes",
+    "experiences": "Experiências",
+    "gastronomy": "Gastronomia",
+    "hotel": "O Hotel",
+    "contact": "Contato",
+    "book": "Reservar",
+    "privacy": "Política de privacidade"
+  },
+  "Footer": {
+    "slogan": "Um lugar fora do tempo.",
+    "contactTitle": "Contato",
+    "visitTitle": "Onde estamos",
+    "followTitle": "Acompanhe",
+    "phone": "Telefone",
+    "whatsapp": "WhatsApp",
+    "email": "E-mail",
+    "instagram": "Instagram",
+    "cnpj": "CNPJ {cnpj}",
+    "copyright": "© {year} ARÁ"
+  },
+  "Home": {
+    "heroTitle": "Um lugar fora do tempo.",
+    "heroText": "Pavilhões de cal e arco no alto da falésia, entre o mar e a restinga.",
+    "heroImageAlt": "Vista aérea das falésias ao entardecer, com os pavilhões do ARÁ entre a vegetação, sobre o mar.",
+    "seeSuites": "Conhecer as suítes"
+  },
+  "NotFound": {
+    "title": "Este caminho não leva a lugar nenhum.",
+    "text": "Mas a falésia continua lá.",
+    "back": "Voltar ao início"
+  }
+}
