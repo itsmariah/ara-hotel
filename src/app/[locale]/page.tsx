@@ -8,7 +8,7 @@ import { SuitesPreview } from "@/components/home/SuitesPreview";
 import { ExperiencesPreview } from "@/components/home/ExperiencesPreview";
 import { Gastronomy } from "@/components/home/Gastronomy";
 import { Location } from "@/components/home/Location";
-import { FinalCta } from "@/components/home/FinalCta";
+import { CtaBand } from "@/components/ui/CtaBand";
 
 /** Título com a cidade, se preenchida (mapa do site, 4.1). Sem ela, vale o título padrão do layout. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,7 +27,7 @@ export default function HomePage() {
       <ExperiencesPreview />
       <Gastronomy />
       <Location />
-      <FinalCta />
+      <CtaBand />
     </>
   );
 }

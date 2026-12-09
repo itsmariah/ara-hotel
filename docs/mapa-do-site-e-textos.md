@@ -188,14 +188,14 @@ Segundos parágrafos propostos:
 
 **SEO:** título `Experiências · ARÁ` · descrição `Jangada ao entardecer, trilha pela falésia, spa e yoga ao nascer do sol.`
 
-**1. Abertura** (imagem `cliff-walk` ou `jangada-sunset`)
+**1. Abertura** (imagem `hero-03-experience`; com `jangada-sunset`, a foto se repetiria logo no primeiro item)
 > # Para os dias sem agenda
 > O que fazer quando não há nada a fazer. Algumas sugestões, todas sem pressa.
 
 **2. Lista de experiências** (cada uma: foto, título, texto, linha de informação, `{opcional}`)
 
 > ### Jangada ao entardecer
-> Os jangadeiros da praia levam o barco de vela triangular para o mar quando o vento vira, no fim da tarde. Você vai junto, sentado no tablado de madeira, até o sol tocar a água.
+> Um passeio de jangada, o barco de vela triangular da costa, quando o vento vira no fim da tarde. Você vai sentado no tablado de madeira, até o sol tocar a água.
 > [DURAÇÃO] · [CONDIÇÃO: incluso ou à parte] · sujeito à maré e ao vento
 
 > ### Trilha da falésia
@@ -221,7 +221,7 @@ Segundos parágrafos propostos:
 > Para agendar qualquer experiência, fale com a recepção antes ou durante a estadia.
 > [Falar pelo WhatsApp]
 
-Observação: "os jangadeiros da praia" afirma que existe uma parceria com pescadores locais. Confirmar antes de publicar, ou trocar por "Um passeio de jangada, o barco de vela triangular da costa…".
+Observação: a primeira versão dizia "Os jangadeiros da praia levam o barco…", o que afirma uma parceria com pescadores locais. Trocada pela versão neutra em 09/12/2026. Um hotel real que tenha a parceria pode voltar ao texto original.
 
 ---
 
@@ -301,7 +301,7 @@ Seção reservada para práticas ambientais e sociais verificáveis (energia, á
 > [EMAIL]
 > Atendimento: [HORÁRIO_ATENDIMENTO]
 
-**3. Formulário**
+**3. Formulário** (entra na subetapa 7.4, junto com o formulário de reserva)
 Campos: Nome · E-mail · Telefone (opcional) · Assunto (Reserva / Eventos / Imprensa / Outro) · Mensagem.
 Botão: **Enviar mensagem**.
 Sucesso: "Mensagem recebida. Respondemos em até [PRAZO_RESPOSTA]."

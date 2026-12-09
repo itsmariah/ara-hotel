@@ -18,7 +18,7 @@ The project has two goals:
 1. **Portfolio:** show the whole process, with every decision and the reason behind it.
 2. **Reusable commercial base:** the site is designed to be adapted for a real hotel. No business data (address, phone, prices, capacity) is made up: all of it comes from configuration fields.
 
-> **Status:** brand and content done. The Next.js site is under construction: the foundation (7.1) and the Home page (7.2) are ready.
+> **Status:** brand and content done. The Next.js site is under construction: the foundation (7.1), the Home page (7.2) and the inner pages (7.3) are ready.
 
 The project's working documents (photography guide, sitemap and copy) are written in Portuguese, the site's first language.
 
@@ -171,7 +171,7 @@ Before any code, [all the content was written](docs/mapa-do-site-e-textos.md): w
 
 ### 7. Website
 
-The site is built in steps, each reviewed before the next: **7.1 foundation** ✓ · **7.2 Home** ✓ · 7.3 inner pages · 7.4 booking · 7.5 SEO, accessibility and performance · 7.6 launch.
+The site is built in steps, each reviewed before the next: **7.1 foundation** ✓ · **7.2 Home** ✓ · **7.3 inner pages** ✓ · 7.4 booking · 7.5 SEO, accessibility and performance · 7.6 launch.
 
 **7.1 Foundation**
 
@@ -190,6 +190,16 @@ The site is built in steps, each reviewed before the next: **7.1 foundation** �
 - **A missing photo becomes a placeholder:** five Home photos have not been produced yet. Instead of dropping cards, the site shows a Sand block with the brand arch. Photos are listed in `src/content/photos.ts`: when one is ready, import it there.
 - **Data that changes the copy:** number of suites, "from" price per category, city and distance to the airport are in the config. When empty, the copy adapts ("Cada suíte voltada para o mar ou para o jardim.") instead of showing an invented number.
 - **On mobile**, the suite cards become a sideways-scrolling strip, with the next card peeking in.
+
+**7.3 Inner pages**
+
+- **Six pages:** Suites, one page per category (generated from the config), Experiences, Dining, The Hotel and Contact, each with its own search title and description.
+- **The config describes the hotel, the copy adapts:** each suite's area, guests, bed, view and bathtub; amenities and experiences that switch on and off; restaurant, breakfast and bar hours; transfer, parking and policies. The bathtub sentence, for example, only appears for the category that has one, and each FAQ question only appears when it has an answer.
+- **Gallery with real photos only:** each suite's gallery skips photos not yet produced and disappears if fewer than two remain. Each block's main photo keeps the brand placeholder.
+- **FAQ with `<details>`:** the accordion opens and closes without JavaScript, from the keyboard, and screen readers announce its state on their own.
+- **A real 404 for a suite that doesn't exist:** with Cache Components, the page starts streaming before it knows the category doesn't exist, and the response went out as 200. Since suite addresses come from the config, `proxy.ts` stops the unknown address first, and the response goes out as 404.
+- **Instant navigation between suites:** the category comes from the URL, so the page content sits inside a `<Suspense>`. That way the page shell is the same for all three categories and is prefetched (Next 16.3's recommendation for Partial Prefetching).
+- **Directions without an embedded map:** a button opens the external map. An embedded map would bring third-party cookies and a heavier page.
 
 ---
 

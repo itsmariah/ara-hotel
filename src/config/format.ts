@@ -12,7 +12,7 @@ export function formatPlace(address: HotelConfig["address"]) {
 }
 
 /** Distância até o aeroporto: só aparece com os dois campos preenchidos. */
-export function airportInfo(arrival: HotelConfig["arrival"]) {
+export function airportInfo(arrival: Pick<HotelConfig["arrival"], "airport" | "airportDistance">) {
   return arrival.airport && arrival.airportDistance
     ? { airport: arrival.airport, distance: arrival.airportDistance }
     : undefined;

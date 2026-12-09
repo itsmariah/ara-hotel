@@ -14,7 +14,11 @@
     "home": "ARÁ, página inicial",
     "opensInNewTab": "(abre em nova aba)",
     "pauseSlideshow": "Pausar a troca de fotos",
-    "playSlideshow": "Retomar a troca de fotos"
+    "playSlideshow": "Retomar a troca de fotos",
+    "previousPhoto": "Foto anterior",
+    "nextPhoto": "Próxima foto",
+    "photoCount": "Foto {current} de {total}",
+    "gallery": "Galeria de fotos"
   },
   "Nav": {
     "suites": "Suítes",
@@ -37,11 +41,16 @@
     "cnpj": "CNPJ {cnpj}",
     "copyright": "© {year} ARÁ"
   },
+  "Common": {
+    "finalTitle": "Reserve seus dias fora do tempo.",
+    "seeSuites": "Conhecer as suítes",
+    "priceFrom": "a partir de {price}",
+    "perNight": "por noite"
+  },
   "Home": {
     "metaTitle": "ARÁ · Hotel boutique na falésia, {place}",
     "heroTitle": "Um lugar fora do tempo.",
     "heroText": "Pavilhões de cal e arco no alto da falésia, entre o mar e a restinga.",
-    "seeSuites": "Conhecer as suítes",
     "introLabel": "O ARÁ",
     "introTitle": "Aqui, o dia é medido pelo sol.",
     "introText": "Um hotel pequeno, de poucos pavilhões espalhados no alto de uma falésia de arenito. Paredes de cal, madeira de cumaru e cobogós de barro deixam passar a brisa e a luz. De manhã, a sombra dos arcos atravessa o chão. No fim da tarde, o sol pousa no horizonte, bem em frente.",
@@ -49,7 +58,6 @@
     "suitesTitle": "Suítes",
     "suitesTextCount": "{count} suítes, cada uma voltada para o mar ou para o jardim.",
     "suitesText": "Cada suíte voltada para o mar ou para o jardim.",
-    "priceFrom": "a partir de {price}",
     "suitesLink": "Ver todas as suítes",
     "experiencesTitle": "Para os dias sem agenda",
     "experiencesText": "Nada aqui é obrigatório. Mas, se quiser, há uma jangada esperando a maré, uma trilha pela borda da falésia e uma sala de pedra onde a única regra é respirar devagar.",
@@ -61,45 +69,182 @@
     "gastronomyLink": "Conhecer a gastronomia",
     "locationTitle": "No alto da falésia",
     "airport": "a {distance} de {airport}",
-    "locationLink": "Como chegar",
-    "finalTitle": "Reserve seus dias fora do tempo."
+    "locationLink": "Como chegar"
   },
   "Suites": {
     "garden": {
       "name": "Suíte Jardim",
       "line": "Luz filtrada pelo cobogó e um jardim só seu.",
-      "see": "Ver Suíte Jardim"
+      "see": "Ver Suíte Jardim",
+      "text": "No térreo, cercada pela restinga. O cobogó filtra o sol da tarde e desenha a parede. Uma varanda com rede abre para um jardim só seu.",
+      "text2": "A varanda é o cômodo mais usado. Uma rede de algodão cru, o canto dos pássaros da restinga de manhã e, no fim da tarde, a luz dourada entrando de lado."
     },
     "ocean": {
       "name": "Suíte Mar",
       "line": "A cama de frente para a janela em arco e o mar inteiro nela.",
-      "see": "Ver Suíte Mar"
+      "see": "Ver Suíte Mar",
+      "text": "No alto do pavilhão, de frente para o horizonte. A cama baixa fica voltada para a janela em arco, e a cortina de linho é a única coisa entre você e o mar.",
+      "text2": "Acorde com a claridade subindo devagar do horizonte.",
+      "text2Bathtub": "O banheiro de pedra tem banheira sob um arco aberto para o céu."
     },
     "villa": {
       "name": "Villa",
       "line": "Pátio murado, piscina privativa e o silêncio de uma casa.",
-      "see": "Ver Villa"
+      "see": "Ver Villa",
+      "text": "Uma casa inteira atrás de um muro de cal. Pátio com piscina privativa, sombra de jasmim-manga e um quarto que se abre por uma porta em arco.",
+      "text2": "Para quem quer ficar mais tempo ou não quer ser encontrado. A piscina é pequena e funda, feita para mergulhar e ficar olhando a sombra das folhas na parede."
     }
   },
+  "SuitesPage": {
+    "metaTitle": "Suítes",
+    "metaDescriptionCount": "{count} suítes de cal, linho e madeira, voltadas para o mar ou para o jardim.",
+    "metaDescription": "Suítes de cal, linho e madeira, voltadas para o mar ou para o jardim.",
+    "title": "Suítes",
+    "text": "Poucos objetos, muito espaço e uma janela em arco onde o dia acontece.",
+    "amenitiesTitle": "Em todas as suítes",
+    "goodToKnowTitle": "Bom saber",
+    "checkIn": "Check-in a partir das {time}",
+    "checkOut": "Check-out até as {time}"
+  },
+  "SuitePage": {
+    "area": "{area} m²",
+    "guests": "Até {count} hóspedes",
+    "seaView": "Vista para o mar",
+    "detailsTitle": "A suíte em números",
+    "amenitiesTitle": "Comodidades",
+    "bookThis": "Reservar esta suíte",
+    "othersTitle": "Outras suítes",
+    "allSuites": "Ver todas as suítes"
+  },
+  "Amenities": {
+    "linenBed": "Cama king com roupa de cama de linho",
+    "breakfastIncluded": "Café da manhã incluído",
+    "wifi": "Wi-Fi",
+    "airConditioning": "Ar-condicionado",
+    "bathtub": "Banheira",
+    "seaView": "Vista para o mar",
+    "petFriendly": "Aceitamos pets",
+    "accessibleSuite": "Suíte adaptada disponível"
+  },
   "Experiences": {
-    "jangada": "Jangada ao entardecer",
-    "cliffWalk": "Trilha da falésia",
-    "spa": "Spa",
-    "yoga": "Yoga ao nascer do sol"
+    "jangada": {
+      "title": "Jangada ao entardecer",
+      "text": "Um passeio de jangada, o barco de vela triangular da costa, quando o vento vira no fim da tarde. Você vai sentado no tablado de madeira, até o sol tocar a água.",
+      "note": "sujeito à maré e ao vento"
+    },
+    "cliffWalk": {
+      "title": "Trilha da falésia",
+      "text": "Um caminho pela borda do arenito, entre cajueiros e restinga, com o mar sempre à direita. Melhor cedo, antes do sol subir, ou no fim da tarde."
+    },
+    "spa": {
+      "title": "Spa",
+      "text": "Uma sala de paredes de pedra, uma mesa de madeira e a luz que entra por um arco pequeno, lá no alto. Massagens e rituais com óleos e argilas da região.",
+      "note": "com agendamento"
+    },
+    "yoga": {
+      "title": "Yoga ao nascer do sol",
+      "text": "No deck da beira da falésia, quando o mar ainda está cinza e a névoa não foi embora."
+    },
+    "picnic": {
+      "title": "Piquenique na praia",
+      "text": "Uma toalha de linho na areia ao pé da falésia, cestos de palha e as frutas da estação. A gente leva e busca."
+    },
+    "poolSunset": {
+      "title": "Pôr do sol na piscina",
+      "text": "Todos os dias, no mesmo lugar. Não precisa reservar."
+    }
+  },
+  "ExperiencesPage": {
+    "metaTitle": "Experiências",
+    "metaDescription": "Jangada ao entardecer, trilha pela falésia, spa e yoga ao nascer do sol.",
+    "title": "Para os dias sem agenda",
+    "text": "O que fazer quando não há nada a fazer. Algumas sugestões, todas sem pressa.",
+    "ctaText": "Para agendar qualquer experiência, fale com a recepção antes ou durante a estadia.",
+    "ctaWhatsapp": "Falar pelo WhatsApp",
+    "ctaContact": "Falar com a recepção"
+  },
+  "GastronomyPage": {
+    "metaTitle": "Gastronomia",
+    "metaDescription": "Cozinha de fogo e mar, com os ingredientes da costa, servida sob a pérgola.",
+    "title": "Cozinha de fogo e mar",
+    "text": "O que a costa oferece, preparado na brasa e servido sob a pérgola.",
+    "restaurantTitle": "Restaurante",
+    "restaurantText": "O cardápio muda com o que chega. Peixe do dia assado na folha de bananeira, moqueca na panela de barro, mandioca, coco, caju, ervas do quintal. A cozinha é aberta e o fogo fica à vista.",
+    "openToNonGuests": "aberto também para não hóspedes",
+    "breakfastTitle": "Café da manhã",
+    "breakfastText": "Tapioca feita na hora, cuscuz, frutas da estação, bolo do dia, café coado. Servido junto à janela em arco, até tarde.",
+    "barTitle": "Bar",
+    "barText": "Drinques de caju, cajá e cachaça da região, na mureta de pedra, com o mar desfocado lá atrás.",
+    "deckTitle": "Mesa no deck",
+    "deckText": "Uma mesa só, posta no deck ao pôr do sol, para duas pessoas. Com reserva.",
+    "note": "Restrições alimentares? Avise na reserva e a cozinha se organiza."
+  },
+  "HotelPage": {
+    "metaTitle": "O Hotel",
+    "metaDescription": "Arquitetura de cal, arco e cobogó no alto de uma falésia de arenito.",
+    "title": "O ARÁ",
+    "text": "Um hotel que quase não aparece na paisagem.",
+    "cliffTitle": "A falésia",
+    "cliffText": "O arenito ocre cai direto no mar. Lá em cima, a restinga, os coqueiros e os cajueiros cobrem tudo. Os pavilhões foram espalhados entre eles, baixos, para que a vista de quem chega pela praia continue sendo da falésia.",
+    "archTitle": "O arco",
+    "archText": "O arco está em todo lugar: nas portas, nas janelas, nos corredores abertos para o mar. É a forma do nosso símbolo, um portal que emoldura o sol sobre o horizonte. Ao longo do dia, a sombra dele anda pelo chão e marca as horas.",
+    "materialsTitle": "Cal, pedra, barro e madeira",
+    "materialsText": "Paredes de reboco de cal, pisos de arenito, cobogós de terracota, madeira de cumaru, linho cru e palha trançada. Materiais que esquentam com o sol e esfriam com a brisa, e que ficam mais bonitos com o tempo."
+  },
+  "ContactPage": {
+    "metaTitle": "Contato e como chegar",
+    "metaDescriptionPlace": "Endereço, telefone e como chegar ao ARÁ, em {place}.",
+    "metaDescription": "Endereço, telefone e como chegar ao ARÁ.",
+    "title": "Contato",
+    "text": "Para reservas, dúvidas ou pedidos especiais.",
+    "channelsTitle": "Fale com a gente",
+    "address": "Endereço",
+    "openMap": "Abrir no mapa",
+    "serviceHours": "Atendimento: {hours}",
+    "arrivalTitle": "Como chegar",
+    "byPlane": "De avião",
+    "airportWithDistance": "{airport}, a {distance} do hotel.",
+    "transfer": "Oferecemos transfer, com agendamento.",
+    "byCar": "De carro",
+    "parking": "Estacionamento no hotel.",
+    "faqTitle": "Perguntas frequentes"
+  },
+  "Faq": {
+    "checkInOut": "Qual o horário de check-in e check-out?",
+    "checkInOutAnswer": "Check-in a partir das {checkIn}, check-out até as {checkOut}.",
+    "checkInAnswer": "Check-in a partir das {checkIn}.",
+    "checkOutAnswer": "Check-out até as {checkOut}.",
+    "breakfast": "O café da manhã está incluído?",
+    "children": "Vocês aceitam crianças?",
+    "pets": "Posso levar meu pet?",
+    "accessibility": "Há suíte adaptada?",
+    "transfer": "Vocês oferecem transfer?",
+    "cancellation": "Qual a política de cancelamento?"
   },
   "Photos": {
     "heroLandscape": "Vista aérea das falésias ao entardecer, com os pavilhões do ARÁ entre a vegetação, sobre o mar.",
     "heroArchitecture": "Corredor de arcos aberto para o mar, com sombras dos arcos projetadas no piso de pedra.",
     "heroExperience": "Piscina de borda infinita ao entardecer, com o sol tocando o horizonte e uma pessoa sentada de costas.",
     "facadeGoldenHour": "Fachada do pavilhão principal com três arcos iluminados ao entardecer.",
+    "cobogoLight": "Parede de cobogó projetando sombras desenhadas na parede de cal.",
     "suiteOceanBedroom": "Suíte com cama baixa de linho e janela em arco emoldurando o mar.",
     "suiteGardenLiving": "Sala da suíte jardim com sofá de linho e luz filtrada pelo cobogó.",
+    "suiteTerraceHammock": "Varanda privativa com rede de algodão e vista do mar entre coqueiros.",
+    "suiteBathroomStone": "Banheiro com banheira de pedra sob um arco aberto para um jardim privativo.",
+    "suiteDetailMorning": "Detalhe de lençol de linho e café em xícara de cerâmica pela manhã.",
     "villaPrivatePool": "Piscina privativa em pátio murado, com porta em arco para o quarto.",
     "jangadaSunset": "Jangada de vela triangular na areia ao pôr do sol.",
     "cliffWalk": "Duas pessoas caminhando de costas pela trilha no alto da falésia.",
     "spaTreatmentRoom": "Sala de tratamento do spa com paredes de pedra e luz por um pequeno arco.",
     "yogaDeckSunrise": "Deck de madeira na beira da falésia ao nascer do sol, com tapetes enrolados.",
-    "restaurantDusk": "Restaurante ao ar livre sob pérgola de piaçava, ao anoitecer, com o mar ao fundo."
+    "beachPicnic": "Piquenique privativo na praia, ao pé das falésias.",
+    "restaurantDusk": "Restaurante ao ar livre sob pérgola de piaçava, ao anoitecer, com o mar ao fundo.",
+    "fireKitchen": "Mãos do chef colocando peixe na folha de bananeira sobre a brasa.",
+    "breakfastTapioca": "Café da manhã com tapioca e frutas junto a uma janela em arco.",
+    "cocktailCaju": "Drinque de caju sobre a mureta de pedra, com o mar desfocado.",
+    "tableBySea": "Mesa para dois posta no deck ao pôr do sol.",
+    "detailCeramics": "Pratos de cerâmica artesanal em tons areia e verde-escuro.",
+    "detailStrawWeave": "Detalhe da trama de piaçava e palha."
   },
   "NotFound": {
     "title": "Este caminho não leva a lugar nenhum.",

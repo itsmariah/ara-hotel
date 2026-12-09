@@ -18,7 +18,7 @@ O projeto tem dois objetivos:
 1. **Portfólio:** mostrar o processo completo, com as decisões e o porquê de cada uma.
 2. **Base comercial reutilizável:** o site é pensado para ser adaptado a um hotel real. Nenhum dado do negócio (endereço, telefone, preços, capacidade) é inventado: tudo vem de campos de configuração.
 
-> **Situação:** marca e conteúdo concluídos. O site em Next.js está em construção: a fundação (7.1) e a página Início (7.2) estão prontas.
+> **Situação:** marca e conteúdo concluídos. O site em Next.js está em construção: a fundação (7.1), a Início (7.2) e as páginas internas (7.3) estão prontas.
 
 ---
 
@@ -169,7 +169,7 @@ Antes do código, [todo o conteúdo foi escrito](docs/mapa-do-site-e-textos.md):
 
 ### 7. Site
 
-O site é construído em subetapas, cada uma revisada antes da próxima: **7.1 fundação** ✓ · **7.2 Início** ✓ · 7.3 páginas internas · 7.4 reserva · 7.5 SEO, acessibilidade e desempenho · 7.6 publicação.
+O site é construído em subetapas, cada uma revisada antes da próxima: **7.1 fundação** ✓ · **7.2 Início** ✓ · **7.3 páginas internas** ✓ · 7.4 reserva · 7.5 SEO, acessibilidade e desempenho · 7.6 publicação.
 
 **7.1 Fundação**
 
@@ -188,6 +188,16 @@ O site é construído em subetapas, cada uma revisada antes da próxima: **7.1 f
 - **Foto que ainda não existe vira espaço reservado:** cinco fotos da Início ainda não foram produzidas. Em vez de cortar cards, o site mostra um bloco em Sand com o arco da marca. As fotos ficam listadas em `src/content/photos.ts`: quando uma ficar pronta, basta importá-la ali.
 - **Dados que mudam o texto:** número de suítes, preço "a partir de" por categoria, cidade e distância até o aeroporto entram na configuração. Vazios, o texto se ajusta ("Cada suíte voltada para o mar ou para o jardim.") em vez de mostrar um número inventado.
 - **No celular**, os cards de suíte viram uma faixa com rolagem lateral, com o próximo card aparecendo pela metade.
+
+**7.3 Páginas internas**
+
+- **Seis páginas:** Suítes, uma página por categoria (gerada a partir da configuração), Experiências, Gastronomia, O Hotel e Contato, cada uma com título e descrição próprios para buscadores.
+- **A configuração descreve o hotel, o texto se ajusta:** área, hóspedes, cama, vista e banheira de cada suíte; comodidades e experiências que ligam e desligam; horários do restaurante, do café e do bar; transfer, estacionamento e políticas. A frase da banheira, por exemplo, só aparece na categoria que tem banheira, e cada pergunta frequente só aparece se tiver resposta.
+- **Galeria só com fotos reais:** a galeria de cada suíte pula as fotos ainda não produzidas e some se sobrar menos de duas. As fotos principais de cada bloco seguem com o espaço reservado da marca.
+- **Perguntas frequentes com `<details>`:** o acordeão abre e fecha sem JavaScript, pelo teclado, e o leitor de tela anuncia o estado sozinho.
+- **404 de verdade para suíte inexistente:** com Cache Components, a página começa a ser enviada antes de saber que a categoria não existe, e a resposta saía com status 200. Como os endereços das suítes vêm da configuração, o `proxy.ts` barra o endereço desconhecido antes, e a resposta sai com 404.
+- **Navegação instantânea entre suítes:** a categoria vem da URL, então o conteúdo da página fica num `<Suspense>`. Assim a casca da página é uma só para as três categorias e já vem pré-carregada (recomendação do Next 16.3 para o Partial Prefetching).
+- **Como chegar sem mapa embutido:** um botão abre o mapa externo. Um mapa embutido traria cookies de terceiros e deixaria a página mais pesada.
 
 ---
 

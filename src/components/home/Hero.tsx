@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import { photos } from "@/content/photos";
 import { BookButton } from "@/components/ui/BookButton";
+import { OutlineLink } from "@/components/ui/OutlineLink";
 import { HeroSlideshow } from "./HeroSlideshow";
 
 const heroPhotos = ["heroLandscape", "heroArchitecture", "heroExperience"] as const;
@@ -22,12 +22,9 @@ export async function Hero() {
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-linen/90">{t("Home.heroText")}</p>
         <div className="mt-10 flex flex-wrap gap-4">
           <BookButton tone="light" />
-          <Link
-            href="/suites"
-            className="inline-flex min-h-11 items-center border border-linen/70 px-6 text-xs font-semibold uppercase tracking-label transition-colors duration-300 hover:bg-linen hover:text-forest"
-          >
-            {t("Home.seeSuites")}
-          </Link>
+          <OutlineLink href="/suites" tone="light">
+            {t("Common.seeSuites")}
+          </OutlineLink>
         </div>
       </div>
     </section>

@@ -1,7 +1,27 @@
+import { NextResponse, type NextRequest } from "next/server";
 import createMiddleware from "next-intl/middleware";
+import { hotelConfig } from "./config/hotel";
 import { routing } from "./i18n/routing";
 
-export default createMiddleware(routing);
+const intl = createMiddleware(routing);
+
+/** /suites/<slug> ou /<idioma>/suites/<slug> */
+const suitePath = /^(?:\/[a-z]{2})?\/suites\/([^/]+)\/?$/;
+const suiteSlugs = new Set(hotelConfig.suites.categories.map((suite) => suite.slug));
+
+/**
+ * Idiomas (next-intl) e, antes disso, as suítes que não existem.
+ * Com Cache Components, o layout começa a ser enviado antes de a página chamar notFound(),
+ * e a resposta sairia com status 200. Aqui, a categoria desconhecida é desviada para um
+ * caminho sem página, que o global-not-found responde com 404 de verdade.
+ */
+export default function proxy(request: NextRequest) {
+  const slug = request.nextUrl.pathname.match(suitePath)?.[1];
+  if (slug && !suiteSlugs.has(decodeURIComponent(slug))) {
+    return NextResponse.rewrite(new URL(`/${routing.defaultLocale}/_nao-encontrado`, request.url));
+  }
+  return intl(request);
+}
 
 export const config = {
   // Tudo, menos /api, /_next, /_vercel e arquivos (caminhos com ponto).
