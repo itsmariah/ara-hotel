@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/seo/metadata";
 import { hotelConfig } from "@/config/hotel";
 import { formatAddress } from "@/config/links";
 import { htmlLang } from "@/i18n/routing";
@@ -7,7 +8,7 @@ import { PageHero } from "@/components/ui/PageHero";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("PrivacyPage");
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return pageMetadata({ path: "/privacidade", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 /**

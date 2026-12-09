@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/seo/metadata";
 import { BookButton } from "@/components/ui/BookButton";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { OutlineLink } from "@/components/ui/OutlineLink";
@@ -8,7 +9,7 @@ import { Photo } from "@/components/ui/Photo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("HotelPage");
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return pageMetadata({ path: "/o-hotel", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 /**

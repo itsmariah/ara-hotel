@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/seo/metadata";
 import { hotelConfig } from "@/config/hotel";
 import { faqItems } from "@/config/faq";
 import { airportInfo, formatPlace } from "@/config/format";
@@ -13,10 +14,11 @@ import { PageHero } from "@/components/ui/PageHero";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ContactPage");
   const place = formatPlace(hotelConfig.address);
-  return {
+  return pageMetadata({
+    path: "/contato",
     title: t("metaTitle"),
     description: place ? t("metaDescriptionPlace", { place }) : t("metaDescription"),
-  };
+  });
 }
 
 type Channel = { icon: IconName; label: string; text: string; href?: string; external?: boolean };

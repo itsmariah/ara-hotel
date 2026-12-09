@@ -5,10 +5,10 @@ import { htmlLang, routing } from "@/i18n/routing";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileBookBar } from "@/components/layout/MobileBookBar";
+import { siteUrl } from "@/seo/site";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

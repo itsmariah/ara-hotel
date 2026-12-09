@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/seo/metadata";
 import { hotelConfig } from "@/config/hotel";
 import { BookingForm } from "@/components/forms/BookingForm";
 import { PageHero } from "@/components/ui/PageHero";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("BookingPage");
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return pageMetadata({ path: "/reservar", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 /**

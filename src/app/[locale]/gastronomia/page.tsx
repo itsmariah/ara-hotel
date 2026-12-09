@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/seo/metadata";
 import { hotelConfig } from "@/config/hotel";
 import type { PhotoName } from "@/content/photos";
 import { CtaBand } from "@/components/ui/CtaBand";
@@ -9,7 +10,7 @@ import { SplitSection } from "@/components/ui/SplitSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("GastronomyPage");
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return pageMetadata({ path: "/gastronomia", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 /** Gastronomia (mapa do site, 4.5): restaurante, café, bar e, se ligada, a mesa no deck. */

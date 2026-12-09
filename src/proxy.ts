@@ -20,6 +20,10 @@ const bookingPath = /^(?:\/[a-z]{2})?\/reservar\/?$/;
  * Com motor de reservas configurado, /reservar leva direto a ele (mapa do site, 4.8).
  */
 export default function proxy(request: NextRequest) {
+  // Imagens de compartilhamento (/pt/.../opengraph-image): o Next aponta para o caminho com idioma,
+  // e o next-intl o redirecionaria para o caminho sem prefixo. Passam direto, sem redirecionamento.
+  if (request.nextUrl.pathname.endsWith("/opengraph-image")) return NextResponse.next();
+
   const engineUrl = hotelConfig.booking.engineUrl;
   if (engineUrl && bookingPath.test(request.nextUrl.pathname)) {
     return NextResponse.redirect(engineUrl);

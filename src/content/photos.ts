@@ -13,8 +13,8 @@ import restaurantDusk from "../../public/images/gastronomy/restaurant-dusk.jpg";
  *
  * `null` = foto ainda não produzida (lista em docs/guia-de-fotografia.md). No lugar dela,
  * o site mostra um espaço reservado com o arco da marca; numa galeria, ela é pulada.
- * Quando a foto existir: salve o arquivo no caminho do comentário, importe-o acima
- * e troque o `null` pelo import.
+ * Quando a foto existir: salve o arquivo em public/images/<caminho de photoFile>,
+ * importe-o acima e troque o `null` pelo import.
  */
 export const photos = {
   // hero/
@@ -24,52 +24,66 @@ export const photos = {
 
   // architecture/
   facadeGoldenHour,
-  /** public/images/architecture/cobogo-light.jpg */
   cobogoLight: null,
 
   // accommodations/
   suiteOceanBedroom,
-  /** public/images/accommodations/suite-garden-living.jpg */
   suiteGardenLiving: null,
-  /** public/images/accommodations/suite-terrace-hammock.jpg */
   suiteTerraceHammock: null,
-  /** public/images/accommodations/suite-bathroom-stone.jpg */
   suiteBathroomStone: null,
-  /** public/images/accommodations/suite-detail-morning.jpg */
   suiteDetailMorning: null,
-  /** public/images/accommodations/villa-private-pool.jpg */
   villaPrivatePool: null,
 
   // experiences/
   jangadaSunset,
-  /** public/images/experiences/cliff-walk.jpg */
   cliffWalk: null,
-  /** public/images/experiences/spa-treatment-room.jpg */
   spaTreatmentRoom: null,
-  /** public/images/experiences/yoga-deck-sunrise.jpg */
   yogaDeckSunrise: null,
-  /** public/images/experiences/beach-picnic.jpg */
   beachPicnic: null,
 
   // gastronomy/
   restaurantDusk,
-  /** public/images/gastronomy/fire-kitchen.jpg */
   fireKitchen: null,
-  /** public/images/gastronomy/breakfast-tapioca.jpg */
   breakfastTapioca: null,
-  /** public/images/gastronomy/cocktail-caju.jpg */
   cocktailCaju: null,
-  /** public/images/gastronomy/table-by-the-sea.jpg */
   tableBySea: null,
 
   // details/
-  /** public/images/details/detail-ceramics.jpg */
   detailCeramics: null,
-  /** public/images/details/detail-straw-weave.jpg */
   detailStrawWeave: null,
 } satisfies Record<string, StaticImageData | null>;
 
 export type PhotoName = keyof typeof photos;
+
+/**
+ * Arquivo de cada foto, relativo a public/images. Usado onde o site precisa ler o arquivo
+ * do disco (imagens de compartilhamento) e como lista do que falta produzir.
+ */
+export const photoFile: Record<PhotoName, string> = {
+  heroLandscape: "hero/hero-01-landscape.jpg",
+  heroArchitecture: "hero/hero-02-architecture.jpg",
+  heroExperience: "hero/hero-03-experience.jpg",
+  facadeGoldenHour: "architecture/facade-golden-hour.jpg",
+  cobogoLight: "architecture/cobogo-light.jpg",
+  suiteOceanBedroom: "accommodations/suite-ocean-bedroom.jpg",
+  suiteGardenLiving: "accommodations/suite-garden-living.jpg",
+  suiteTerraceHammock: "accommodations/suite-terrace-hammock.jpg",
+  suiteBathroomStone: "accommodations/suite-bathroom-stone.jpg",
+  suiteDetailMorning: "accommodations/suite-detail-morning.jpg",
+  villaPrivatePool: "accommodations/villa-private-pool.jpg",
+  jangadaSunset: "experiences/jangada-sunset.jpg",
+  cliffWalk: "experiences/cliff-walk.jpg",
+  spaTreatmentRoom: "experiences/spa-treatment-room.jpg",
+  yogaDeckSunrise: "experiences/yoga-deck-sunrise.jpg",
+  beachPicnic: "experiences/beach-picnic.jpg",
+  restaurantDusk: "gastronomy/restaurant-dusk.jpg",
+  fireKitchen: "gastronomy/fire-kitchen.jpg",
+  breakfastTapioca: "gastronomy/breakfast-tapioca.jpg",
+  cocktailCaju: "gastronomy/cocktail-caju.jpg",
+  tableBySea: "gastronomy/table-by-the-sea.jpg",
+  detailCeramics: "details/detail-ceramics.jpg",
+  detailStrawWeave: "details/detail-straw-weave.jpg",
+};
 
 /** Foto principal de cada categoria: card, abertura da página da categoria e faixa em /suites. */
 export const suiteCover: Record<SuiteKey, PhotoName> = {

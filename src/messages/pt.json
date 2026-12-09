@@ -18,7 +18,8 @@
     "previousPhoto": "Foto anterior",
     "nextPhoto": "Próxima foto",
     "photoCount": "Foto {current} de {total}",
-    "gallery": "Galeria de fotos"
+    "gallery": "Galeria de fotos",
+    "bookBar": "Reserva rápida"
   },
   "Nav": {
     "suites": "Suítes",

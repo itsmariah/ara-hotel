@@ -140,7 +140,33 @@ Na `hero-03-experience-mobile`, acrescente: `Keep the sun resting exactly on the
 - **Tamanho mínimo:** 2560 px no lado maior (hero: 3200 px, se a ferramenta permitir ampliação).
 - **Nome:** exatamente o da lista, em minúsculas e com hífens, na pasta indicada.
 - **Conferência de defeitos de IA:** arcos tortos ou assimétricos, colunas a mais, linhas do horizonte inclinadas, letras ou placas inventadas, mãos e rostos deformados, reflexos impossíveis na água. Corrija com o recurso de edição de área (inpainting) da ferramenta ou descarte.
+- **Ampliação:** veja a seção 6.1 quando a ferramenta entregar menos que o tamanho mínimo.
 - **Créditos:** no portfólio, identifique as imagens como geradas por IA. Confira os termos de uso comercial da ferramenta escolhida. Em um site real para cliente, estas imagens servem de referência para a sessão de fotos de verdade.
+
+### 6.1 Ampliação com IA (Upscayl ou similar)
+
+O Gemini entrega 1264 × 848 px (3:2) e 1376 × 768 px (16:9). No site, isso basta para celular, mas fica macio em telas grandes e de alta densidade. Antes de publicar, amplie cada foto **2×**.
+
+| Arquivo (em `public/images/`) | Hoje | Depois de 2× |
+|---|---|---|
+| `hero/hero-01-landscape.jpg` | 1376 × 768 | 2752 × 1536 |
+| `hero/hero-02-architecture.jpg` | 1376 × 768 | 2752 × 1536 |
+| `hero/hero-03-experience.jpg` | 1376 × 768 | 2752 × 1536 |
+| `architecture/facade-golden-hour.jpg` | 1264 × 848 | 2528 × 1696 |
+| `accommodations/suite-ocean-bedroom.jpg` | 1264 × 848 | 2528 × 1696 |
+| `experiences/jangada-sunset.jpg` | 1264 × 848 | 2528 × 1696 |
+| `gastronomy/restaurant-dusk.jpg` | 1264 × 848 | 2528 × 1696 |
+
+Passo a passo no [Upscayl](https://upscayl.org) (gratuito, roda no computador):
+
+1. Guarde os originais fora do repositório, por exemplo numa pasta `originais/` na sua área de trabalho.
+2. No Upscayl, escolha o modo **Batch** e aponte para uma cópia da pasta com as fotos.
+3. **Modelo:** um de fotografia (*Upscayl Standard* ou *High Fidelity*). Evite os de ilustração (*Digital Art*), que deixam a pele e a madeira com aspecto de pintura.
+4. **Escala:** 2×. **Formato de saída:** JPG, qualidade 90. Valores maiores só aumentam o arquivo.
+5. Compare cada resultado com o original, em 100 %: textura de madeira, palha e areia devem continuar naturais, sem aspecto de plástico, sem contornos brilhantes e sem detalhes inventados nos arcos e nas letras. Se uma foto piorar, mantenha o original.
+6. Substitua os arquivos em `public/images/` **com o mesmo nome**. O site lê as novas dimensões sozinho; não é preciso mexer no código.
+
+Cada foto ampliada deve ficar entre 1 e 3 MB. O Next.js entrega ao visitante versões redimensionadas e comprimidas (WebP/AVIF), então o tamanho do arquivo-fonte não pesa no carregamento.
 
 ## 7. Lista de cenas
 

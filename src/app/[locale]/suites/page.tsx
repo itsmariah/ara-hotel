@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/seo/metadata";
 import { hotelConfig } from "@/config/hotel";
 import { formatPrice } from "@/config/format";
 import { sharedAmenities } from "@/config/suites";
@@ -14,10 +15,11 @@ import { TextLink } from "@/components/ui/TextLink";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("SuitesPage");
   const { count } = hotelConfig.suites;
-  return {
+  return pageMetadata({
+    path: "/suites",
     title: t("metaTitle"),
     description: count ? t("metaDescriptionCount", { count }) : t("metaDescription"),
-  };
+  });
 }
 
 /** Suítes (mapa do site, 4.2): uma faixa por categoria, o que há em todas e as regras da casa. */

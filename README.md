@@ -18,7 +18,7 @@ O projeto tem dois objetivos:
 1. **Portfólio:** mostrar o processo completo, com as decisões e o porquê de cada uma.
 2. **Base comercial reutilizável:** o site é pensado para ser adaptado a um hotel real. Nenhum dado do negócio (endereço, telefone, preços, capacidade) é inventado: tudo vem de campos de configuração.
 
-> **Situação:** marca e conteúdo concluídos. O site em Next.js está em construção: a fundação (7.1), a Início (7.2), as páginas internas (7.3) e os formulários de reserva e contato (7.4) estão prontos.
+> **Situação:** marca e conteúdo concluídos. O site em Next.js está em construção: a fundação (7.1), a Início (7.2), as páginas internas (7.3) e os formulários de reserva e contato (7.4) e SEO, acessibilidade e desempenho (7.5) estão prontos. Falta a publicação (7.6).
 
 ---
 
@@ -48,7 +48,7 @@ O projeto tem dois objetivos:
 |---|---|---|---|
 | Geração de marca | [Node.js](https://nodejs.org/) | Scripts que geram logotipos, padrões e ícones | Em uso |
 | Vetorização de texto | [opentype.js](https://github.com/opentypejs/opentype.js) | Converte o nome e o slogan em contornos SVG | Em uso |
-| Imagens | [sharp](https://sharp.pixelplumbing.com/) | Exporta PNG, favicons e prévias | Em uso |
+| Imagens | [sharp](https://sharp.pixelplumbing.com/) | Exporta PNG, favicons e prévias; no site, converte as imagens de compartilhamento para JPEG | Em uso |
 | Fontes | [Fontsource](https://fontsource.org/) | Cormorant Garamond e Manrope como pacotes npm | Em uso |
 | Gráficos | SVG | Logotipos, padrões, ícones e sprite, com `currentColor` | Em uso |
 | Fotografia | Midjourney, Google Gemini | Geração das imagens a partir do guia de fotografia | Em uso |
@@ -57,9 +57,11 @@ O projeto tem dois objetivos:
 | Estilo | [Tailwind CSS 4](https://tailwindcss.com/) | Cores, fontes e espaçamentos da marca como tokens do tema | Em uso |
 | Idiomas | [next-intl](https://next-intl.dev/) | Rotas por idioma (português na raiz) e textos fora dos componentes | Em uso |
 | Validação | [Zod](https://zod.dev/) | Confere os dados do hotel e o que chega pelos formulários | Em uso |
-| Testes | [Vitest](https://vitest.dev/) | Testes da configuração, dos links e da validação dos formulários | Em uso |
+| Testes | [Vitest](https://vitest.dev/) | Testes da configuração, dos links, da validação dos formulários e da lista de fotos | Em uso |
 | Qualidade | [ESLint](https://eslint.org/) | Regras do Next.js e de acessibilidade | Em uso |
 | Formulários | Server Actions + `useActionState` (React 19), [Resend](https://resend.com/) | Pedido de reserva e contato enviados por e-mail, sem biblioteca de formulário | Em uso |
+| Compartilhamento | `next/og` | Uma imagem de compartilhamento por página, gerada no build com foto, título e logotipo | Em uso |
+| Auditoria | [axe-core](https://github.com/dequelabs/axe-core), [Lighthouse](https://developer.chrome.com/docs/lighthouse) | Acessibilidade e desempenho conferidos no build de produção (ferramentas de verificação, fora do projeto) | Em uso |
 | Hospedagem | [Vercel](https://vercel.com/) | Publicação e prévias por commit | Planejado |
 
 Esta tabela é atualizada a cada nova funcionalidade do site.
@@ -169,7 +171,7 @@ Antes do código, [todo o conteúdo foi escrito](docs/mapa-do-site-e-textos.md):
 
 ### 7. Site
 
-O site é construído em subetapas, cada uma revisada antes da próxima: **7.1 fundação** ✓ · **7.2 Início** ✓ · **7.3 páginas internas** ✓ · **7.4 reserva** ✓ · 7.5 SEO, acessibilidade e desempenho · 7.6 publicação.
+O site é construído em subetapas, cada uma revisada antes da próxima: **7.1 fundação** ✓ · **7.2 Início** ✓ · **7.3 páginas internas** ✓ · **7.4 reserva** ✓ · **7.5 SEO, acessibilidade e desempenho** ✓ · 7.6 publicação.
 
 **7.1 Fundação**
 
@@ -209,6 +211,16 @@ O site é construído em subetapas, cada uma revisada antes da próxima: **7.1 f
 - **"Reservar esta suíte"** chega ao formulário com a categoria já marcada. Com motor de reservas configurado, `/reservar` leva direto a ele.
 - **Política de privacidade (LGPD)** escrita a partir do que os formulários coletam de fato, com os dados da empresa vindos da configuração. Inclui o único cookie que o site grava (o de idioma, do next-intl). Para um hotel real, precisa de revisão jurídica.
 
+**7.5 SEO, acessibilidade e desempenho**
+
+- **Metadados de cada página num só lugar** (`src/seo/metadata.ts`): título, descrição, endereço canônico, versões por idioma (`hreflang`, com `x-default`) e as tags de compartilhamento (Open Graph e Twitter). As páginas só informam o caminho e os textos.
+- **Sitemap, robots e manifesto** gerados pelo Next a partir da configuração: as páginas das suítes entram no sitemap conforme as categorias cadastradas. O endereço do site vem de `NEXT_PUBLIC_SITE_URL`.
+- **Dados estruturados (schema.org `Hotel`)** na Início, só com os campos preenchidos: sem endereço, telefone ou preço na configuração, eles não aparecem para o Google.
+- **Uma imagem de compartilhamento por página**, gerada com `next/og`: foto da página, título em Cormorant Garamond e o logotipo. O `next/og` só gera PNG (perto de 2 MB cada), então o `sharp` converte para JPEG (de 40 a 140 KB). Todo o trabalho fica numa função com `"use cache"`, e assim as imagens são geradas uma vez, no build, em vez de a cada visita.
+- **Acessibilidade conferida com axe** nas 11 páginas, no celular e no computador: nenhuma violação. A auditoria achou dois problemas, já corrigidos: duas regiões com o mesmo nome na página da suíte e a barra Reservar do celular fora de qualquer região da página. Também foram testados a navegação só pelo teclado (link "pular para o conteúdo", menu do celular com foco preso e Esc) e telas de 320 px sem rolagem lateral.
+- **Lighthouse acima de 95** em todas as páginas e nas quatro categorias (desempenho, acessibilidade, boas práticas e SEO), no celular e no computador. No celular, o maior elemento aparece em 0,8 a 1,6 s, sem deslocamento de layout.
+- **Fotos maiores:** as fotos do Gemini têm 1264 a 1376 px de largura e ficam macias em telas grandes. O guia de fotografia agora explica como ampliá-las 2× com IA (Upscayl), e um teste confere que cada foto da lista existe no disco quando está ligada no site.
+
 ---
 
 ## Estrutura do repositório
@@ -226,6 +238,9 @@ src/
   forms/           Validação, anti-spam, envio de e-mail e Server Actions dos formulários
   i18n/            Rotas por idioma (next-intl)
   messages/        Textos do site por idioma
+  seo/             Metadados, dados estruturados e imagens de compartilhamento
+assets/
+  fonts/           Fonte das imagens de compartilhamento (com licença)
 docs/
   guia-de-fotografia.md     Direção de arte e lista de cenas para as fotos
   mapa-do-site-e-textos.md  Páginas, seções, textos e campos de configuração

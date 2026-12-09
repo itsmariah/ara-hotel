@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/seo/metadata";
 import { hotelConfig } from "@/config/hotel";
 import { formatPrice } from "@/config/format";
 import { findSuite, suiteAmenities } from "@/config/suites";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/suites/[
   const suite = findSuite(hotelConfig.suites.categories, categoria);
   if (!suite) return {};
   const t = await getTranslations("Suites");
-  return { title: t(`${suite.key}.name`), description: t(`${suite.key}.line`) };
+  return pageMetadata({ path: `/suites/${suite.slug}`, title: t(`${suite.key}.name`), description: t(`${suite.key}.line`) });
 }
 
 /**
@@ -76,7 +77,7 @@ async function SuiteContent({ params }: { params: PageProps<"/[locale]/suites/[c
     <>
       <PageHero title={name} text={t(`Suites.${key}.line`)} photo={suiteCover[key]} />
 
-      <section aria-label={name} className="mx-auto grid max-w-7xl gap-16 px-6 py-24 lg:grid-cols-[1.4fr_1fr] lg:gap-24 lg:px-10 lg:py-32">
+      <div className="mx-auto grid max-w-7xl gap-16 px-6 py-24 lg:grid-cols-[1.4fr_1fr] lg:gap-24 lg:px-10 lg:py-32">
         <div className="flex max-w-2xl flex-col gap-6 text-xl leading-relaxed text-ink-soft">
           <p>{t(`Suites.${key}.text`)}</p>
           <p>{secondParagraph}</p>
@@ -95,7 +96,7 @@ async function SuiteContent({ params }: { params: PageProps<"/[locale]/suites/[c
             </ul>
           </div>
         ) : null}
-      </section>
+      </div>
 
       {gallery.length >= 2 ? (
         <div className="mx-auto max-w-7xl px-6 pb-24 lg:px-10 lg:pb-32">

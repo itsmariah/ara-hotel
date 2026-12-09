@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/seo/metadata";
 import { hotelConfig } from "@/config/hotel";
 import { whatsappHref } from "@/config/links";
 import { experienceKeys } from "@/config/schema";
@@ -15,7 +16,7 @@ const withNote = new Set(["jangada", "spa"]);
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ExperiencesPage");
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return pageMetadata({ path: "/experiencias", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 /**
