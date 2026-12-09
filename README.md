@@ -18,7 +18,7 @@ O projeto tem dois objetivos:
 1. **Portfólio:** mostrar o processo completo, com as decisões e o porquê de cada uma.
 2. **Base comercial reutilizável:** o site é pensado para ser adaptado a um hotel real. Nenhum dado do negócio (endereço, telefone, preços, capacidade) é inventado: tudo vem de campos de configuração.
 
-> **Situação:** marca e conteúdo concluídos. O site em Next.js está em construção: a fundação (subetapa 7.1) está pronta.
+> **Situação:** marca e conteúdo concluídos. O site em Next.js está em construção: a fundação (7.1) e a página Início (7.2) estão prontas.
 
 ---
 
@@ -169,7 +169,7 @@ Antes do código, [todo o conteúdo foi escrito](docs/mapa-do-site-e-textos.md):
 
 ### 7. Site
 
-O site é construído em subetapas, cada uma revisada antes da próxima: **7.1 fundação** ✓ · 7.2 Início · 7.3 páginas internas · 7.4 reserva · 7.5 SEO, acessibilidade e desempenho · 7.6 publicação.
+O site é construído em subetapas, cada uma revisada antes da próxima: **7.1 fundação** ✓ · **7.2 Início** ✓ · 7.3 páginas internas · 7.4 reserva · 7.5 SEO, acessibilidade e desempenho · 7.6 publicação.
 
 **7.1 Fundação**
 
@@ -179,6 +179,15 @@ O site é construído em subetapas, cada uma revisada antes da próxima: **7.1 f
 - **Cabeçalho, menu e rodapé:** no celular, o menu abre em tela cheia com o `<dialog>` nativo (foco preso, tecla Esc e fundo escondido para leitores de tela, sem biblioteca), e o Reservar fica fixo no rodapé da tela. O botão Reservar decide sozinho para onde levar: o motor de reservas do hotel, se houver, ou o formulário de pedido.
 - **Página 404 da marca** ("Este caminho não leva a lugar nenhum."), com status 404 de verdade. Com Cache Components, uma rota "pega-tudo" gerava uma casca vazia no build e respondia 200; a solução foi o `global-not-found` do Next.
 - **Ícones da marca** pelo sprite SVG, e favicon que troca de cor com o tema do sistema.
+
+**7.2 Início**
+
+- **Sete seções, na ordem do mapa do site:** abertura, apresentação, suítes, experiências, gastronomia, localização e chamada final. Cada seção é um componente em `src/components/home/`; as peças que se repetem (título de seção, link com seta, foto) ficam em `src/components/ui/` para as páginas internas.
+- **O arco como moldura:** as fotos das suítes e da apresentação são recortadas no formato das janelas dos pavilhões, só com CSS (`border-radius` num quadro mais alto que largo vira um semicírculo exato).
+- **Abertura com três fotos em troca lenta**, com fade de 2,4 s. Movimento automático precisa de um jeito de parar (WCAG 2.2.2), então há um botão de pausa; quem pede menos movimento no sistema vê só a primeira foto, parada. Só a primeira foto carrega com prioridade; as outras esperam.
+- **Foto que ainda não existe vira espaço reservado:** cinco fotos da Início ainda não foram produzidas. Em vez de cortar cards, o site mostra um bloco em Sand com o arco da marca. As fotos ficam listadas em `src/content/photos.ts`: quando uma ficar pronta, basta importá-la ali.
+- **Dados que mudam o texto:** número de suítes, preço "a partir de" por categoria, cidade e distância até o aeroporto entram na configuração. Vazios, o texto se ajusta ("Cada suíte voltada para o mar ou para o jardim.") em vez de mostrar um número inventado.
+- **No celular**, os cards de suíte viram uma faixa com rolagem lateral, com o próximo card aparecendo pela metade.
 
 ---
 
@@ -191,8 +200,9 @@ brand-exploration/
   tools/           Scripts que geram logos, padrões e ícones
 src/
   app/             Páginas e layout (App Router), com o idioma em [locale]
-  components/      Cabeçalho, menu, rodapé e componentes de interface
-  config/          Dados do hotel (hotel.ts), validação e links
+  components/      Cabeçalho, menu, rodapé, seções da Início e componentes de interface
+  config/          Dados do hotel (hotel.ts), validação, links e formatação
+  content/         Lista de fotos do site (photos.ts)
   i18n/            Rotas por idioma (next-intl)
   messages/        Textos do site por idioma
 docs/
@@ -219,7 +229,7 @@ npm run lint                  # ESLint
 npm run build                 # build de produção
 ```
 
-Para adaptar a um hotel real, preencha `src/config/hotel.ts` e os textos em `src/messages/pt.json`.
+Para adaptar a um hotel real, preencha `src/config/hotel.ts`, os textos em `src/messages/pt.json` e as fotos em `src/content/photos.ts`.
 
 ## Como gerar os arquivos de marca
 

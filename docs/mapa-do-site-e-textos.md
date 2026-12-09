@@ -75,7 +75,7 @@ Imagens em sequência lenta: `hero-01-landscape`, `hero-02-architecture`, `hero-
 > [Reservar] [Conhecer as suítes]
 
 **2. Apresentação**
-Imagem: `hero-02-architecture` ou `detail-arch-shadow`.
+Imagem: `facade-golden-hour` (a `hero-02-architecture` já passa na abertura, logo acima) ou `detail-arch-shadow`.
 > O ARÁ
 > ## Aqui, o dia é medido pelo sol.
 > Um hotel pequeno, de poucos pavilhões espalhados no alto de uma falésia de arenito. Paredes de cal, madeira de cumaru e cobogós de barro deixam passar a brisa e a luz. De manhã, a sombra dos arcos atravessa o chão. No fim da tarde, o sol pousa no horizonte, bem em frente.
@@ -389,7 +389,7 @@ Confere se a lista de fotos cobre o site:
 
 | Página | Fotos | Situação |
 |---|---|---|
-| Início | hero-01, hero-02, hero-03, suite-ocean-bedroom, suite-garden-living, villa-private-pool, jangada-sunset, cliff-walk, spa-treatment-room, yoga-deck-sunrise, restaurant-dusk | 6 prontas (hero-01 a 03, suite-ocean-bedroom, jangada, restaurante); as de suítes e experiências são P2/P3 |
+| Início | hero-01, hero-02, hero-03, facade-golden-hour, suite-ocean-bedroom, suite-garden-living, villa-private-pool, jangada-sunset, cliff-walk, spa-treatment-room, yoga-deck-sunrise, restaurant-dusk | 7 prontas (hero-01 a 03, fachada, suite-ocean-bedroom, jangada, restaurante); as de suítes e experiências são P2/P3 |
 | Suítes e categorias | suite-*, villa-private-pool | 1 pronta |
 | Experiências | experiences/* | P2/P3 |
 | Gastronomia | gastronomy/* | P1/P2/P3 |

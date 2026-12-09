@@ -1,12 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { hotelSchema, type HotelConfigInput } from "./schema";
 import { bookingTarget, formatAddress, phoneHref, whatsappHref } from "./links";
+import { airportInfo, formatPlace, formatPrice } from "./format";
 
 const empty: HotelConfigInput = {
   name: "ARÁ",
   legal: { companyName: "", cnpj: "" },
   address: { street: "", city: "", state: "", postalCode: "", mapUrl: "" },
   contact: { phone: "", whatsapp: "", email: "", serviceHours: "", responseTime: "", instagram: "" },
+  suites: {
+    count: "",
+    categories: [
+      { key: "garden", slug: "suite-jardim", priceFrom: "" },
+      { key: "ocean", slug: "suite-mar", priceFrom: "" },
+    ],
+  },
+  arrival: { airport: "", airportDistance: "" },
   booking: { engineUrl: "", checkIn: "", checkOut: "" },
   restaurant: { name: "" },
 };
@@ -30,6 +39,19 @@ describe("hotelSchema", () => {
     expect(() => hotelSchema.parse(withValues((c) => (c.contact.instagram = "@arahotel")))).toThrow();
     expect(() => hotelSchema.parse(withValues((c) => (c.legal.cnpj = "123")))).toThrow();
     expect(() => hotelSchema.parse(withValues((c) => (c.booking.engineUrl = "reservas")))).toThrow();
+  });
+
+  it("trata número de suítes e preços vazios como não preenchidos", () => {
+    const config = hotelSchema.parse(empty);
+    expect(config.suites.count).toBeUndefined();
+    expect(config.suites.categories.map((c) => c.priceFrom)).toEqual([undefined, undefined]);
+  });
+
+  it("recusa suítes com dados em formato errado", () => {
+    expect(() => hotelSchema.parse(withValues((c) => (c.suites.count = 0)))).toThrow();
+    expect(() => hotelSchema.parse(withValues((c) => (c.suites.count = "12")))).toThrow();
+    expect(() => hotelSchema.parse(withValues((c) => (c.suites.categories[0].slug = "Suíte Jardim")))).toThrow();
+    expect(() => hotelSchema.parse(withValues((c) => (c.suites.categories = [])))).toThrow();
   });
 
   it("normaliza a sigla do estado para maiúsculas", () => {
@@ -57,5 +79,25 @@ describe("links", () => {
   it("monta o endereço só com as partes preenchidas", () => {
     expect(formatAddress({ city: "Cidade", state: "CE" })).toBe("Cidade, CE");
     expect(formatAddress({})).toBeUndefined();
+  });
+});
+
+describe("format", () => {
+  it("formata a diária em reais, sem centavos", () => {
+    expect(formatPrice(1800).replace(/\s/g, " ")).toBe("R$ 1.800");
+  });
+
+  it("monta a cidade só com as partes preenchidas", () => {
+    expect(formatPlace({ city: "Cidade", state: "CE" })).toBe("Cidade, CE");
+    expect(formatPlace({ state: "CE" })).toBe("CE");
+    expect(formatPlace({})).toBeUndefined();
+  });
+
+  it("só mostra o aeroporto com nome e distância preenchidos", () => {
+    expect(airportInfo({ airport: "Aeroporto X" })).toBeUndefined();
+    expect(airportInfo({ airport: "Aeroporto X", airportDistance: "2h de carro" })).toEqual({
+      airport: "Aeroporto X",
+      distance: "2h de carro",
+    });
   });
 });

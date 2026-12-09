@@ -30,6 +30,21 @@ const hotel: HotelConfigInput = {
     instagram: "",
   },
 
+  suites: {
+    count: "",
+    // Para esconder uma categoria, apague a linha. Preço em reais, só números (ex.: 1800).
+    categories: [
+      { key: "garden", slug: "suite-jardim", priceFrom: "" },
+      { key: "ocean", slug: "suite-mar", priceFrom: "" },
+      { key: "villa", slug: "villa", priceFrom: "" },
+    ],
+  },
+
+  arrival: {
+    airport: "",
+    airportDistance: "",
+  },
+
   booking: {
     engineUrl: "",
     checkIn: "",

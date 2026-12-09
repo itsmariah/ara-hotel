@@ -12,7 +12,9 @@
     "mainNav": "Menu principal",
     "footerNav": "Menu do rodapé",
     "home": "ARÁ, página inicial",
-    "opensInNewTab": "(abre em nova aba)"
+    "opensInNewTab": "(abre em nova aba)",
+    "pauseSlideshow": "Pausar a troca de fotos",
+    "playSlideshow": "Retomar a troca de fotos"
   },
   "Nav": {
     "suites": "Suítes",
@@ -36,10 +38,68 @@
     "copyright": "© {year} ARÁ"
   },
   "Home": {
+    "metaTitle": "ARÁ · Hotel boutique na falésia, {place}",
     "heroTitle": "Um lugar fora do tempo.",
     "heroText": "Pavilhões de cal e arco no alto da falésia, entre o mar e a restinga.",
-    "heroImageAlt": "Vista aérea das falésias ao entardecer, com os pavilhões do ARÁ entre a vegetação, sobre o mar.",
-    "seeSuites": "Conhecer as suítes"
+    "seeSuites": "Conhecer as suítes",
+    "introLabel": "O ARÁ",
+    "introTitle": "Aqui, o dia é medido pelo sol.",
+    "introText": "Um hotel pequeno, de poucos pavilhões espalhados no alto de uma falésia de arenito. Paredes de cal, madeira de cumaru e cobogós de barro deixam passar a brisa e a luz. De manhã, a sombra dos arcos atravessa o chão. No fim da tarde, o sol pousa no horizonte, bem em frente.",
+    "introLink": "Conhecer o hotel",
+    "suitesTitle": "Suítes",
+    "suitesTextCount": "{count} suítes, cada uma voltada para o mar ou para o jardim.",
+    "suitesText": "Cada suíte voltada para o mar ou para o jardim.",
+    "priceFrom": "a partir de {price}",
+    "suitesLink": "Ver todas as suítes",
+    "experiencesTitle": "Para os dias sem agenda",
+    "experiencesText": "Nada aqui é obrigatório. Mas, se quiser, há uma jangada esperando a maré, uma trilha pela borda da falésia e uma sala de pedra onde a única regra é respirar devagar.",
+    "experiencesLink": "Ver experiências",
+    "gastronomyLabel": "Restaurante",
+    "gastronomyLabelNamed": "Restaurante {name}",
+    "gastronomyTitle": "Cozinha de fogo e mar",
+    "gastronomyText": "O peixe que chegou de manhã, a brasa acesa no fim da tarde, o caju, a mandioca e a tapioca de todo dia. Uma cozinha feita com o que a costa oferece, servida sob a pérgola, com o mar logo depois dos arcos.",
+    "gastronomyLink": "Conhecer a gastronomia",
+    "locationTitle": "No alto da falésia",
+    "airport": "a {distance} de {airport}",
+    "locationLink": "Como chegar",
+    "finalTitle": "Reserve seus dias fora do tempo."
+  },
+  "Suites": {
+    "garden": {
+      "name": "Suíte Jardim",
+      "line": "Luz filtrada pelo cobogó e um jardim só seu.",
+      "see": "Ver Suíte Jardim"
+    },
+    "ocean": {
+      "name": "Suíte Mar",
+      "line": "A cama de frente para a janela em arco e o mar inteiro nela.",
+      "see": "Ver Suíte Mar"
+    },
+    "villa": {
+      "name": "Villa",
+      "line": "Pátio murado, piscina privativa e o silêncio de uma casa.",
+      "see": "Ver Villa"
+    }
+  },
+  "Experiences": {
+    "jangada": "Jangada ao entardecer",
+    "cliffWalk": "Trilha da falésia",
+    "spa": "Spa",
+    "yoga": "Yoga ao nascer do sol"
+  },
+  "Photos": {
+    "heroLandscape": "Vista aérea das falésias ao entardecer, com os pavilhões do ARÁ entre a vegetação, sobre o mar.",
+    "heroArchitecture": "Corredor de arcos aberto para o mar, com sombras dos arcos projetadas no piso de pedra.",
+    "heroExperience": "Piscina de borda infinita ao entardecer, com o sol tocando o horizonte e uma pessoa sentada de costas.",
+    "facadeGoldenHour": "Fachada do pavilhão principal com três arcos iluminados ao entardecer.",
+    "suiteOceanBedroom": "Suíte com cama baixa de linho e janela em arco emoldurando o mar.",
+    "suiteGardenLiving": "Sala da suíte jardim com sofá de linho e luz filtrada pelo cobogó.",
+    "villaPrivatePool": "Piscina privativa em pátio murado, com porta em arco para o quarto.",
+    "jangadaSunset": "Jangada de vela triangular na areia ao pôr do sol.",
+    "cliffWalk": "Duas pessoas caminhando de costas pela trilha no alto da falésia.",
+    "spaTreatmentRoom": "Sala de tratamento do spa com paredes de pedra e luz por um pequeno arco.",
+    "yogaDeckSunrise": "Deck de madeira na beira da falésia ao nascer do sol, com tapetes enrolados.",
+    "restaurantDusk": "Restaurante ao ar livre sob pérgola de piaçava, ao anoitecer, com o mar ao fundo."
   },
   "NotFound": {
     "title": "Este caminho não leva a lugar nenhum.",

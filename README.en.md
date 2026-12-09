@@ -18,7 +18,7 @@ The project has two goals:
 1. **Portfolio:** show the whole process, with every decision and the reason behind it.
 2. **Reusable commercial base:** the site is designed to be adapted for a real hotel. No business data (address, phone, prices, capacity) is made up: all of it comes from configuration fields.
 
-> **Status:** brand and content done. The Next.js site is under construction: the foundation (step 7.1) is ready.
+> **Status:** brand and content done. The Next.js site is under construction: the foundation (7.1) and the Home page (7.2) are ready.
 
 The project's working documents (photography guide, sitemap and copy) are written in Portuguese, the site's first language.
 
@@ -171,7 +171,7 @@ Before any code, [all the content was written](docs/mapa-do-site-e-textos.md): w
 
 ### 7. Website
 
-The site is built in steps, each reviewed before the next: **7.1 foundation** ✓ · 7.2 Home · 7.3 inner pages · 7.4 booking · 7.5 SEO, accessibility and performance · 7.6 launch.
+The site is built in steps, each reviewed before the next: **7.1 foundation** ✓ · **7.2 Home** ✓ · 7.3 inner pages · 7.4 booking · 7.5 SEO, accessibility and performance · 7.6 launch.
 
 **7.1 Foundation**
 
@@ -181,6 +181,15 @@ The site is built in steps, each reviewed before the next: **7.1 foundation** �
 - **Header, menu and footer:** on phones the menu opens full screen with the native `<dialog>` (focus trap, Esc key and background hidden from screen readers, no library), and the Book button stays fixed at the bottom of the screen. The Book button decides where to go: the hotel's booking engine if there is one, otherwise the booking request form.
 - **Branded 404 page** ("Este caminho não leva a lugar nenhum." — this path leads nowhere), with a real 404 status. With Cache Components, a catch-all route produced an empty shell at build time and answered 200; the fix was Next's `global-not-found`.
 - **Brand icons** from the SVG sprite, and a favicon that switches colour with the system theme.
+
+**7.2 Home**
+
+- **Seven sections, in site-map order:** opening, introduction, suites, experiences, dining, location and final call to action. Each section is a component in `src/components/home/`; the repeated pieces (section heading, arrow link, photo) live in `src/components/ui/` for the inner pages.
+- **The arch as a frame:** the suite and introduction photos are cropped to the shape of the pavilion windows with CSS alone (a full `border-radius` on a frame taller than it is wide makes an exact semicircle).
+- **Opening with three slowly changing photos**, with a 2.4 s fade. Automatic motion needs a way to stop it (WCAG 2.2.2), so there is a pause button; people who ask their system for reduced motion see only the first photo, still. Only the first photo loads with priority; the others wait.
+- **A missing photo becomes a placeholder:** five Home photos have not been produced yet. Instead of dropping cards, the site shows a Sand block with the brand arch. Photos are listed in `src/content/photos.ts`: when one is ready, import it there.
+- **Data that changes the copy:** number of suites, "from" price per category, city and distance to the airport are in the config. When empty, the copy adapts ("Cada suíte voltada para o mar ou para o jardim.") instead of showing an invented number.
+- **On mobile**, the suite cards become a sideways-scrolling strip, with the next card peeking in.
 
 ---
 
@@ -193,8 +202,9 @@ brand-exploration/
   tools/           Scripts that generate logos, patterns and icons
 src/
   app/             Pages and layout (App Router), with the locale in [locale]
-  components/      Header, menu, footer and UI components
-  config/          Hotel data (hotel.ts), validation and links
+  components/      Header, menu, footer, Home sections and UI components
+  config/          Hotel data (hotel.ts), validation, links and formatting
+  content/         The site's photo list (photos.ts)
   i18n/            Locale routing (next-intl)
   messages/        Site copy per language
 docs/
@@ -221,7 +231,7 @@ npm run lint                  # ESLint
 npm run build                 # production build
 ```
 
-To adapt it for a real hotel, fill in `src/config/hotel.ts` and the copy in `src/messages/pt.json`.
+To adapt it for a real hotel, fill in `src/config/hotel.ts`, the copy in `src/messages/pt.json` and the photos in `src/content/photos.ts`.
 
 ## Building the brand files
 

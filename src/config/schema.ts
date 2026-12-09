@@ -12,6 +12,21 @@ const optional = <T extends z.ZodType>(schema: T) =>
     schema.optional(),
   );
 
+/** Número opcional: string vazia conta como "não preenchido". */
+const optionalNumber = optional(z.number().positive());
+
+/** Categorias de suíte. Nome e textos ficam em messages/*.json (Suites.<key>); aqui só os dados. */
+export const suiteKeys = ["garden", "ocean", "villa"] as const;
+export type SuiteKey = (typeof suiteKeys)[number];
+
+const suiteCategory = z.object({
+  key: z.enum(suiteKeys),
+  /** Endereço da página da categoria: /suites/<slug> */
+  slug: z.string().regex(/^[a-z0-9-]+$/, "Use só letras minúsculas, números e hífen"),
+  /** Diária "a partir de", em reais, só números. Vazio: o preço não aparece. */
+  priceFrom: optionalNumber,
+});
+
 export const hotelSchema = z.object({
   /** Nome da marca. Não é dado do negócio: vem da identidade. */
   name: z.string().min(1),
@@ -44,6 +59,20 @@ export const hotelSchema = z.object({
     responseTime: optionalText,
     /** Nome do perfil, sem @ */
     instagram: optional(z.string().regex(/^[\w.]+$/, "Use só o nome do perfil, sem @")),
+  }),
+
+  suites: z.object({
+    /** Total de suítes do hotel. Vazio: o texto fala das suítes sem dizer quantas. */
+    count: optional(z.number().int().positive()),
+    /** Na ordem em que aparecem no site. */
+    categories: z.array(suiteCategory).min(1),
+  }),
+
+  arrival: z.object({
+    /** Ex.: Aeroporto de Fortaleza */
+    airport: optionalText,
+    /** Como deve aparecer na tela, ex.: 2h30 de carro */
+    airportDistance: optionalText,
   }),
 
   booking: z.object({
