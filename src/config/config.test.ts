@@ -5,7 +5,7 @@ import { airportInfo, formatPlace, formatPrice } from "./format";
 
 const empty: HotelConfigInput = {
   name: "ARÁ",
-  legal: { companyName: "", cnpj: "" },
+  legal: { companyName: "", cnpj: "", privacyUpdatedAt: "2026-12-09" },
   address: { street: "", city: "", state: "", postalCode: "", mapUrl: "" },
   contact: { phone: "", whatsapp: "", email: "", serviceHours: "", responseTime: "", instagram: "" },
   suites: {

@@ -207,7 +207,8 @@
     "transfer": "Oferecemos transfer, com agendamento.",
     "byCar": "De carro",
     "parking": "Estacionamento no hotel.",
-    "faqTitle": "Perguntas frequentes"
+    "faqTitle": "Perguntas frequentes",
+    "formTitle": "Escreva para a gente"
   },
   "Faq": {
     "checkInOut": "Qual o horário de check-in e check-out?",
@@ -220,6 +221,97 @@
     "accessibility": "Há suíte adaptada?",
     "transfer": "Vocês oferecem transfer?",
     "cancellation": "Qual a política de cancelamento?"
+  },
+  "BookingPage": {
+    "metaTitle": "Reservar",
+    "metaDescription": "Escolha as datas e a suíte. Confirmamos a disponibilidade e o valor por e-mail.",
+    "title": "Reservar",
+    "text": "Escolha as datas e a suíte. Confirmamos a disponibilidade e o valor por e-mail.",
+    "textWithTime": "Escolha as datas e a suíte. Confirmamos a disponibilidade e o valor por e-mail {time}."
+  },
+  "PrivacyPage": {
+    "metaTitle": "Política de privacidade",
+    "metaDescription": "Quais dados o site do ARÁ coleta, para que usa e como pedir acesso ou exclusão.",
+    "title": "Política de privacidade",
+    "text": "O que fazemos com os dados que você envia por este site.",
+    "updated": "Última atualização: {date}.",
+    "controllerTitle": "Quem cuida dos seus dados",
+    "controller": "{name} é responsável pelos dados pessoais enviados por este site, nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018).",
+    "controllerCnpj": "CNPJ {cnpj}.",
+    "controllerAddress": "Endereço: {address}.",
+    "dataTitle": "Quais dados coletamos",
+    "dataBooking": "No pedido de reserva: nome, e-mail, telefone, datas de chegada e saída, número de hóspedes, suíte escolhida e pedidos especiais.",
+    "dataContact": "No formulário de contato: nome, e-mail, telefone (opcional), assunto e mensagem.",
+    "dataNot": "Não pedimos dados de pagamento nem documentos pelo site.",
+    "useTitle": "Para que usamos",
+    "use": "Para responder ao seu pedido ou mensagem e, no caso da reserva, para confirmar disponibilidade e valor. Não usamos esses dados para publicidade e não os vendemos.",
+    "legalTitle": "Base legal",
+    "legal": "O pedido de reserva é tratado para procedimentos preliminares a um contrato, a seu pedido (LGPD, art. 7º, V). A mensagem de contato é tratada para responder a quem nos escreveu (legítimo interesse, LGPD, art. 7º, IX).",
+    "sharingTitle": "Com quem compartilhamos",
+    "sharing": "Os formulários chegam ao hotel por e-mail, por meio de um serviço de envio (Resend), e o site é hospedado na Vercel. Esses fornecedores podem processar os dados em servidores fora do Brasil. Não compartilhamos seus dados com mais ninguém, exceto quando a lei exigir.",
+    "retentionTitle": "Por quanto tempo guardamos",
+    "retention": "Pelo tempo necessário para responder e, se a reserva for confirmada, pelo prazo que a legislação exige para registros de hospedagem e fiscais.",
+    "cookiesTitle": "Cookies",
+    "cookies": "Este site não usa cookies de publicidade nem de rastreamento. Ele usa um único cookie técnico, NEXT_LOCALE, que guarda o idioma da página.",
+    "rightsTitle": "Seus direitos",
+    "rights": "Você pode pedir a confirmação de que tratamos seus dados, o acesso a eles, a correção, a exclusão, a portabilidade e informações sobre com quem foram compartilhados (LGPD, art. 18).",
+    "rightsEmail": "Para isso, escreva para {email}.",
+    "rightsContact": "Para isso, fale com a gente pelos canais da página de Contato.",
+    "rightsAnpd": "Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD)."
+  },
+  "Forms": {
+    "required": "obrigatório",
+    "optional": "opcional",
+    "sending": "Enviando…",
+    "demo": "Modo de demonstração: este site não está ligado a um e-mail, então nenhuma mensagem foi enviada.",
+    "privacyNote": "Usamos seus dados só para responder a este pedido.",
+    "privacyLink": "Política de privacidade",
+    "honeypot": "Deixe este campo em branco",
+    "errorSummary": "Confira os campos marcados.",
+    "errors": {
+      "required": "Preencha este campo.",
+      "email": "Confira o e-mail.",
+      "datePast": "Escolha uma data a partir de hoje.",
+      "dateOrder": "A saída precisa ser depois da chegada.",
+      "invalid": "Confira este campo."
+    },
+    "booking": {
+      "checkIn": "Chegada",
+      "checkOut": "Saída",
+      "adults": "Adultos",
+      "children": "Crianças",
+      "suite": "Suíte",
+      "noPreference": "Sem preferência",
+      "name": "Nome",
+      "email": "E-mail",
+      "phone": "Telefone",
+      "notes": "Pedidos especiais",
+      "submit": "Pedir reserva",
+      "note": "Este é um pedido. A reserva só fica garantida após a nossa confirmação.",
+      "successTitle": "Pedido recebido.",
+      "success": "Em breve você recebe a confirmação em {email}.",
+      "error": "Não foi possível enviar agora. Tente de novo em instantes.",
+      "errorWithEmail": "Não foi possível enviar agora. Tente de novo ou escreva para {email}."
+    },
+    "contact": {
+      "name": "Nome",
+      "email": "E-mail",
+      "phone": "Telefone",
+      "subject": "Assunto",
+      "message": "Mensagem",
+      "subjects": {
+        "booking": "Reserva",
+        "events": "Eventos",
+        "press": "Imprensa",
+        "other": "Outro"
+      },
+      "submit": "Enviar mensagem",
+      "successTitle": "Mensagem recebida.",
+      "success": "Respondemos em breve.",
+      "successWithTime": "Respondemos {time}.",
+      "error": "Não foi possível enviar agora. Tente de novo em instantes.",
+      "errorWithEmail": "Não foi possível enviar agora. Tente de novo ou escreva para {email}."
+    }
   },
   "Photos": {
     "heroLandscape": "Vista aérea das falésias ao entardecer, com os pavilhões do ARÁ entre a vegetação, sobre o mar.",

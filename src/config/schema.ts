@@ -61,6 +61,10 @@ export const hotelSchema = z.object({
     companyName: optionalText,
     /** CNPJ com ou sem pontuação: 00.000.000/0000-00 */
     cnpj: optional(z.string().regex(/^\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}$/, "CNPJ inválido")),
+    /** E-mail para pedidos sobre dados pessoais (LGPD). Vazio: usa o e-mail de contato. */
+    privacyEmail: optional(z.email()),
+    /** Data da última revisão da política de privacidade, AAAA-MM-DD. */
+    privacyUpdatedAt: z.iso.date(),
   }),
 
   address: z.object({

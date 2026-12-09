@@ -301,10 +301,10 @@ Seção reservada para práticas ambientais e sociais verificáveis (energia, á
 > [EMAIL]
 > Atendimento: [HORÁRIO_ATENDIMENTO]
 
-**3. Formulário** (entra na subetapa 7.4, junto com o formulário de reserva)
+**3. Formulário**
 Campos: Nome · E-mail · Telefone (opcional) · Assunto (Reserva / Eventos / Imprensa / Outro) · Mensagem.
 Botão: **Enviar mensagem**.
-Sucesso: "Mensagem recebida. Respondemos em até [PRAZO_RESPOSTA]."
+Sucesso: "Mensagem recebida. Respondemos [PRAZO_RESPOSTA]." (o campo inclui a preposição, ex.: "em até 24 horas"; vazio: "Respondemos em breve.")
 Erro: "Não foi possível enviar agora. Tente de novo ou escreva para [EMAIL]."
 
 **4. Como chegar** (mapa + texto)
@@ -340,6 +340,10 @@ Sucesso: "Pedido recebido. Em breve você recebe a confirmação em [e-mail info
 Nota abaixo do botão: "Este é um pedido. A reserva só fica garantida após a nossa confirmação."
 
 ---
+
+### 4.10 Política de privacidade (`/privacidade`)
+
+Escrita na subetapa 7.4 a partir do que os formulários coletam. O texto fica em `src/messages/pt.json` (`PrivacyPage`); responsável, CNPJ, endereço, e-mail para pedidos sobre dados e data da última revisão vêm da configuração (`legal`). Seções: quem cuida dos dados · quais dados · para que · base legal (LGPD, art. 7º) · compartilhamento (Resend, Vercel) · prazo · cookies (só o de idioma) · direitos (art. 18) e ANPD. Para um hotel real, revisar com um advogado.
 
 ### 4.9 Página não encontrada (`/404`)
 

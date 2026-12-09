@@ -5,6 +5,7 @@
  * Contraste sobre Linen: Forest 12,4:1 e Ink soft 7,7:1 servem para qualquer texto.
  * Sobre Forest: Linen 12,4:1 e Sand 9,2:1.
  * Foliage (3,7:1) só em ícones e texto a partir de 24 px; Clay (2,7:1) só em detalhes decorativos.
+ * Error (7,0:1 sobre Linen) só para mensagens de erro, sempre acompanhado de texto.
  */
 @theme {
   --color-forest: #192a25;
@@ -14,6 +15,8 @@
   --color-foliage: #657c70;
   --color-ink-soft: #3d4a45;
   --color-paper: #f6f3ec;
+  /* Só para erros de formulário: 7,0:1 sobre Linen e 7,7:1 sobre Paper. */
+  --color-error: #8a2c1f;
 
   --font-serif: var(--font-cormorant), "Times New Roman", serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;

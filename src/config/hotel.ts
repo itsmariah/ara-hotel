@@ -11,6 +11,9 @@ const hotel: HotelConfigInput = {
   legal: {
     companyName: "",
     cnpj: "",
+    privacyEmail: "",
+    // Atualize ao mudar a política de privacidade (src/messages/pt.json, PrivacyPage).
+    privacyUpdatedAt: "2026-12-09",
   },
 
   address: {

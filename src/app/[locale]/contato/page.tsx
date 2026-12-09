@@ -4,6 +4,7 @@ import { hotelConfig } from "@/config/hotel";
 import { faqItems } from "@/config/faq";
 import { airportInfo, formatPlace } from "@/config/format";
 import { formatAddress, phoneHref, whatsappHref } from "@/config/links";
+import { ContactForm } from "@/components/forms/ContactForm";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { FaqList } from "@/components/ui/FaqList";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -21,8 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
 type Channel = { icon: IconName; label: string; text: string; href?: string; external?: boolean };
 
 /**
- * Contato (mapa do site, 4.7): canais, como chegar e perguntas frequentes.
- * Cada bloco só aparece com dados preenchidos. O formulário de mensagem entra na subetapa 7.4.
+ * Contato (mapa do site, 4.7): canais, formulário, como chegar e perguntas frequentes.
+ * Canais, como chegar e perguntas só aparecem com dados preenchidos; o formulário aparece sempre.
  */
 export default async function ContactPage() {
   const t = await getTranslations();
@@ -87,6 +88,13 @@ export default async function ContactPage() {
           ) : null}
         </section>
       ) : null}
+
+      <section aria-labelledby="formulario" className="mx-auto max-w-7xl px-6 pb-24 lg:px-10 lg:pb-32">
+        <div className="max-w-3xl">
+          <h2 id="formulario" className="mb-12 font-serif text-4xl sm:text-5xl">{t("ContactPage.formTitle")}</h2>
+          <ContactForm contactEmail={contact.email} responseTime={contact.responseTime} />
+        </div>
+      </section>
 
       {hasArrival ? (
         <section id="como-chegar" aria-labelledby="como-chegar-titulo" className="scroll-mt-24 bg-forest text-linen">

@@ -39,12 +39,12 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
   const locale = await getLocale();
   const t = await getTranslations("A11y");
   // Só os textos que componentes do navegador podem precisar; o resto fica no servidor.
-  const { A11y, Nav } = await getMessages();
+  const { A11y, Nav, Forms } = await getMessages();
 
   return (
     <html lang={htmlLang[locale] ?? locale} className={fontVariables}>
       <body className="flex min-h-dvh flex-col">
-        <NextIntlClientProvider messages={{ A11y, Nav }}>
+        <NextIntlClientProvider messages={{ A11y, Nav, Forms }}>
           <a
             href="#conteudo"
             className="sr-only z-50 bg-forest px-4 py-3 text-sm text-linen focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

@@ -6,7 +6,7 @@ import { faqItems } from "./faq";
 /** Configuração mínima: só os blocos obrigatórios. Os blocos novos vêm dos padrões. */
 const minimal: HotelConfigInput = {
   name: "ARÁ",
-  legal: {},
+  legal: { privacyUpdatedAt: "2026-12-09" },
   address: {},
   contact: {},
   suites: { categories: [{ key: "ocean", slug: "suite-mar", seaView: true, bathtub: true }, { key: "garden", slug: "suite-jardim" }] },

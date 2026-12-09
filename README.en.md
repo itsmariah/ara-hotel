@@ -18,7 +18,7 @@ The project has two goals:
 1. **Portfolio:** show the whole process, with every decision and the reason behind it.
 2. **Reusable commercial base:** the site is designed to be adapted for a real hotel. No business data (address, phone, prices, capacity) is made up: all of it comes from configuration fields.
 
-> **Status:** brand and content done. The Next.js site is under construction: the foundation (7.1), the Home page (7.2) and the inner pages (7.3) are ready.
+> **Status:** brand and content done. The Next.js site is under construction: the foundation (7.1), the Home page (7.2), the inner pages (7.3) and the booking and contact forms (7.4) are ready.
 
 The project's working documents (photography guide, sitemap and copy) are written in Portuguese, the site's first language.
 
@@ -58,10 +58,10 @@ The project's working documents (photography guide, sitemap and copy) are writte
 | Language | [TypeScript](https://www.typescriptlang.org/) | All site code | In use |
 | Styling | [Tailwind CSS 4](https://tailwindcss.com/) | Brand colours, fonts and spacing as theme tokens | In use |
 | Languages | [next-intl](https://next-intl.dev/) | Locale routing (Portuguese at the root) and copy kept out of components | In use |
-| Validation | [Zod](https://zod.dev/) | Checks the hotel data in the configuration file | In use |
-| Testing | [Vitest](https://vitest.dev/) | Tests for the configuration and links | In use |
+| Validation | [Zod](https://zod.dev/) | Checks the hotel data and what comes in through the forms | In use |
+| Testing | [Vitest](https://vitest.dev/) | Tests for the configuration, links and form validation | In use |
 | Quality | [ESLint](https://eslint.org/) | Next.js and accessibility rules | In use |
-| Form | [React Hook Form](https://react-hook-form.com/), [Resend](https://resend.com/) | Booking request sent by email | Planned |
+| Forms | Server Actions + `useActionState` (React 19), [Resend](https://resend.com/) | Booking request and contact sent by email, no form library | In use |
 | Hosting | [Vercel](https://vercel.com/) | Deployment and per-commit previews | Planned |
 
 This table is updated with every new feature of the site.
@@ -171,7 +171,7 @@ Before any code, [all the content was written](docs/mapa-do-site-e-textos.md): w
 
 ### 7. Website
 
-The site is built in steps, each reviewed before the next: **7.1 foundation** ✓ · **7.2 Home** ✓ · **7.3 inner pages** ✓ · 7.4 booking · 7.5 SEO, accessibility and performance · 7.6 launch.
+The site is built in steps, each reviewed before the next: **7.1 foundation** ✓ · **7.2 Home** ✓ · **7.3 inner pages** ✓ · **7.4 booking** ✓ · 7.5 SEO, accessibility and performance · 7.6 launch.
 
 **7.1 Foundation**
 
@@ -201,6 +201,16 @@ The site is built in steps, each reviewed before the next: **7.1 foundation** �
 - **Instant navigation between suites:** the category comes from the URL, so the page content sits inside a `<Suspense>`. That way the page shell is the same for all three categories and is prefetched (Next 16.3's recommendation for Partial Prefetching).
 - **Directions without an embedded map:** a button opens the external map. An embedded map would bring third-party cookies and a heavier page.
 
+**7.4 Booking, contact and privacy**
+
+- **Forms without a library:** the booking request (`/reservar`) and contact forms use the native `<form>` with a Server Action and React 19's `useActionState`. The plan called for React Hook Form, but the native version does the same with one less dependency and **works before JavaScript loads** (tested with JavaScript off).
+- **Validation in two places:** the browser checks the basics (required field, email, minimum date); the server checks everything again with Zod, because anyone can send a request without going through the page. Errors come back as codes, and each one's text ("Preencha este campo.", "A saída precisa ser depois da chegada.") lives with the rest of the site copy. Dates are compared in the hotel's time zone.
+- **Accessible:** each error is tied to its field (`aria-describedby`, `aria-invalid`), a summary is announced to screen readers and, on success, focus moves to the confirmation message.
+- **Spam protection without a captcha:** an invisible field only bots fill in and a minimum fill time. When it looks like a bot, the site answers as if it worked, so it doesn't teach what was blocked.
+- **Demo mode:** without the Resend variables (`.env.example`), the forms work and say that nothing was sent. That's how the portfolio runs.
+- **"Reservar esta suíte"** reaches the form with the category already selected. With a booking engine configured, `/reservar` goes straight to it.
+- **Privacy policy (LGPD, Brazil's data protection law)** written from what the forms actually collect, with company details from the config. It names the only cookie the site sets (the next-intl language cookie). For a real hotel, it needs legal review.
+
 ---
 
 ## Repository structure
@@ -215,6 +225,7 @@ src/
   components/      Header, menu, footer, Home sections and UI components
   config/          Hotel data (hotel.ts), validation, links and formatting
   content/         The site's photo list (photos.ts)
+  forms/           Validation, spam protection, email sending and Server Actions for the forms
   i18n/            Locale routing (next-intl)
   messages/        Site copy per language
 docs/
@@ -234,7 +245,7 @@ Requires Node.js 24.
 
 ```bash
 npm install
-cp .env.example .env.local   # public site URL
+cp .env.example .env.local   # site URL and, to send emails, the Resend keys
 npm run dev                   # http://localhost:3000
 npm test                      # tests
 npm run lint                  # ESLint
